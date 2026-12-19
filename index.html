@@ -254,7 +254,7 @@
         <a href="#experience" data-spy="experience" onclick="navigateToHomeSection('experience', event)" class="nav-link hover:text-royal transition-colors">Experience</a>
         <a href="#insights" data-spy="insights" onclick="navigateToHomeSection('insights', event)" class="nav-link hover:text-royal transition-colors inline-flex items-center gap-1.5">
           <span>Insights</span>
-          <span class="font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder font-semibold">3</span>
+          <span class="font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder font-semibold">5</span>
         </a>
         <a href="#contact" data-spy="contact" onclick="navigateToHomeSection('contact', event)" class="nav-link hover:text-royal transition-colors">Contact</a>
       </nav>
@@ -309,7 +309,7 @@
       <a href="#commercialised-deals" onclick="navigateToHomeSection('commercialised-deals', event)" class="block py-1.5 font-medium text-inkBody hover:text-royal">Deals &amp; Platform</a>
       <a href="#case-studies" onclick="navigateToHomeSection('case-studies', event)" class="block py-1.5 font-medium text-inkBody hover:text-royal">Case Studies (10)</a>
       <a href="#experience" onclick="navigateToHomeSection('experience', event)" class="block py-1.5 font-medium text-inkBody hover:text-royal">Experience &amp; Credentials</a>
-      <a href="#insights" onclick="navigateToHomeSection('insights', event)" class="block py-1.5 font-medium text-inkBody hover:text-royal">Insights &amp; Field Notes (3)</a>
+      <a href="#insights" onclick="navigateToHomeSection('insights', event)" class="block py-1.5 font-medium text-inkBody hover:text-royal">Insights &amp; Field Notes (5)</a>
       <a href="#contact" onclick="navigateToHomeSection('contact', event)" class="block py-1.5 font-medium text-inkBody hover:text-royal">Contact</a>
       <div class="pt-2">
         <a href="Badzlan_Khan_CV.pdf" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-royal text-white">
@@ -1636,6 +1636,45 @@
       },
       {
         num: '03',
+        slug: 'lega-by-formedic-respiratory-care',
+        tag: 'MedTech Commercialisation · LEGA by Formedic',
+        readTime: '3 min read',
+        title: 'From a Father’s Late-Night Invention to Transforming Respiratory Care Across Malaysia: The Story of LEGA',
+        imageSlot: 'images/post-4.jpg',
+        excerpt: 'How Zim’s personal mission to help his son evolved into LEGA by Formedic—a non-invasive, certified chest percussion device now supporting hospitals across Malaysia.',
+        renderBody: () => `
+          <blockquote class="border-l-4 border-royal bg-pillBlue/60 rounded-r-xl pl-5 pr-5 py-4 my-2 font-serif italic text-base sm:text-lg text-admiraltyDeep">
+            "When my kid was suffering from Fibrosis, I was scared and I had no time to go to the doctors. I took it upon myself and built a device to help him, I had no other choice. Then I used the device on my kid, I then saw massive improvement on his health. That feeling when I see he is healthy, I felt LEGA (relieved)."
+          </blockquote>
+          <p>
+            What started as a father’s mission to save his son has grown into something much bigger. Globally, there is a concerning rise in chronic respiratory disease—and manual chest physiotherapy remains labour-intensive and inconsistent because it relies heavily on human capabilities. Patients deserve better, and healthcare workers need support.
+          </p>
+          <p>
+            That is where <strong class="text-inkPrimary font-semibold">LEGA by Formedic</strong> comes in. Innovated by Zim, LEGA is a non-invasive, certified, and portable chest percussion device powered by advanced vibration-wave technology. Placed on a patient’s back, targeted vibrations break down mucus and phlegm inside the lungs so they are easier to clear while opening up the airways.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+            <div class="dossier-card rounded-xl p-5 bg-tray border-t-[3px] border-t-royal">
+              <span class="font-mono text-[11px] font-semibold text-royal block mb-1.5">PEDIATRIC VARIANT</span>
+              <h4 class="font-display font-bold text-base text-inkPrimary mb-1.5">LEGA Kid</h4>
+              <p class="text-sm text-inkBody leading-relaxed">
+                Automated, consistent vibration-wave airway clearance designed to reduce clinician fatigue in young patients.
+              </p>
+            </div>
+            <div class="dossier-card rounded-xl p-5 bg-tray border-t-[3px] border-t-ochre">
+              <span class="font-mono text-[11px] font-semibold text-ochreDark block mb-1.5">ADULT VARIANT</span>
+              <h4 class="font-display font-bold text-base text-inkPrimary mb-1.5">LEGA Ace</h4>
+              <p class="text-sm text-inkBody leading-relaxed">
+                Precision chest percussion built to protect adult lungs and support hospital respiratory care at scale.
+              </p>
+            </div>
+          </div>
+          <p>
+            Today, LEGA is actively used in hospitals across Malaysia, helping the healthcare system deliver a better quality of respiratory life for thousands of patients. Advanced medical hardware has historically been imported almost exclusively from overseas, so LEGA by Formedic stands as a statement of self-reliance—proving Malaysians can build certified, competitive medical technologies at home to serve the world.
+          </p>
+        `
+      },
+      {
+        num: '04',
         slug: 'kth-irl-engine-room',
         tag: 'Innovation Frameworks · KTH 6-Axis IRL Guide',
         readTime: '5 min read',
@@ -1734,10 +1773,48 @@
               This framework is a game-changer for engineering managers and technology assessors. It provides a <strong class="text-white">"shared language"</strong> across stakeholders—from venture investors and government secretariats to R&amp;D engineers—ensuring we aren't building a technically perfect product in a commercial vacuum. It turns "innovation" from a buzzword into a structured, measurable engineering system. If we want to navigate uncertainty and actually realise value, we need to start utilising IRLs.
             </p>
           </div>
+        `      },
+      {
+        num: '05',
+        slug: 'mysti-made-by-malaysians',
+        tag: 'Public Procurement · MySTI (MOSTI · MRANTI · MTDC)',
+        readTime: '3 min read',
+        title: 'MySTI: Transforming “Made in Malaysia” into “Made by Malaysians”',
+        imageSlot: 'images/post-5.jpg',
+        excerpt: 'How MySTI bridges local R&D and government procurement—highlighting engagements with UPM, USM, LGM, and Taklimat Penguatkuasaan Dasar MySTI PK 1.4 in Putrajaya.',
+        renderBody: () => `
+          <p class="font-serif text-lg sm:text-xl text-inkPrimary font-medium leading-relaxed">
+            The <strong class="text-inkPrimary font-semibold">MySTI</strong> initiative was established to empower local R&amp;D products and services to penetrate government markets through procurement opportunities—a signal of trust that innovations created by Malaysians are ready for commercial use.
+          </p>
+          <p>
+            Together with <strong class="text-inkPrimary font-semibold">MOSTI</strong>, <strong class="text-inkPrimary font-semibold">MRANTI</strong>, and <strong class="text-inkPrimary font-semibold">MTDC</strong>, we have been expanding awareness of MySTI across government agencies, academia, and industry:
+          </p>
+          <div class="space-y-3.5 my-6">
+            <div class="dossier-card rounded-xl p-5 bg-tray border-l-4 border-l-royal">
+              <span class="font-mono text-[11px] font-semibold text-royal block mb-1">01 // UNIVERSITI PUTRA MALAYSIA &amp; UNIVERSITI SAINS MALAYSIA</span>
+              <p class="text-sm text-inkBody leading-relaxed">
+                Introduced professors and researchers to MySTI, its application pathway, and funding opportunities to help market-ready innovations scale.
+              </p>
+            </div>
+            <div class="dossier-card rounded-xl p-5 bg-tray border-l-4 border-l-cobalt">
+              <span class="font-mono text-[11px] font-semibold text-royal block mb-1">02 // LGM (MALAYSIAN RUBBER BOARD)</span>
+              <p class="text-sm text-inkBody leading-relaxed">
+                Brought together researchers and rubber-ecosystem industry players for exchanges on accelerating commercialisation through MySTI.
+              </p>
+            </div>
+            <div class="dossier-card rounded-xl p-5 bg-tray border-l-4 border-l-ochre">
+              <span class="font-mono text-[11px] font-semibold text-ochreDark block mb-1">03 // TAKLIMAT PENGUATKUASAAN DASAR MYSTI PK 1.4, PUTRAJAYA</span>
+              <p class="text-sm text-inkBody leading-relaxed">
+                Connected <strong class="text-inkPrimary font-semibold">28 government agencies and ministries</strong> with <strong class="text-inkPrimary font-semibold">19 companies</strong> showcasing MySTI-certified products for direct procurement pathways.
+              </p>
+            </div>
+          </div>
+          <p>
+            MySTI is more than a certification—it is a shared commitment to uplift local technopreneurs, strengthen the innovation ecosystem, and power Malaysia’s innovation-driven economy. Learn more at <a href="https://www.mysti.gov.my/about" target="_blank" rel="noopener noreferrer" class="text-royal font-semibold underline underline-offset-4 hover:text-royalHover">mysti.gov.my/about</a>.
+          </p>
         `
       }
     ];
-
     // ---------------------------------------------------------
     // BESPOKE VISUAL ANALYTICAL MODULES + UPGRADE #5 SVG RADAR
     // ---------------------------------------------------------
