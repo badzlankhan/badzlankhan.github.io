@@ -1640,7 +1640,7 @@
         tag: 'MedTech Commercialisation · LEGA by Formedic',
         readTime: '3 min read',
         title: 'From a Father’s Late-Night Invention to Transforming Respiratory Care Across Malaysia: The Story of LEGA',
-        imageSlot: 'images/post-3.jpg',
+        imageSlot: 'images/post-4.jpg',
         excerpt: 'How Zim’s personal mission to help his son evolved into LEGA by Formedic—a non-invasive, certified chest percussion device now supporting hospitals across Malaysia.',
         renderBody: () => `
           <blockquote class="border-l-4 border-royal bg-pillBlue/60 rounded-r-xl pl-5 pr-5 py-4 my-2 font-serif italic text-base sm:text-lg text-admiraltyDeep">
@@ -1679,7 +1679,7 @@
         tag: 'Innovation Frameworks · KTH 6-Axis IRL Guide',
         readTime: '5 min read',
         title: 'The "Engine Room" of Innovation: A Deep Dive into KTH’s 6 Readiness Levels',
-        imageSlot: 'images/post-4.jpg',
+        imageSlot: 'images/post-3.jpg',
         excerpt: 'We all know TRL—but engineering a commercially scalable venture requires tracking five other gauges on the dashboard: Customer, Business, IP, Team, and Funding Readiness.',
         renderBody: () => `
           <p class="font-serif text-lg sm:text-xl text-inkPrimary font-medium leading-relaxed">
@@ -2401,11 +2401,22 @@
               <!-- Headline Metric Banner -->
               <p class="font-mono text-[11px] font-semibold text-ochreDark mb-1.5 tabular-nums">${p.headlineMetric}</p>
 
-              <!-- Title & Org -->
-              <h3 class="font-display text-lg sm:text-[19px] font-bold text-inkPrimary group-hover:text-royal transition-colors leading-snug">
-                ${p.title}
-              </h3>
-              <p class="text-xs text-inkMuted mt-1">${p.org}</p>
+              <!-- Title, Org & Optional Compact Thumbnail -->
+              <div class="flex items-start justify-between gap-3.5">
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg sm:text-[19px] font-bold text-inkPrimary group-hover:text-royal transition-colors leading-snug">
+                    ${p.title}
+                  </h3>
+                  <p class="text-xs text-inkMuted mt-1">${p.org}</p>
+                </div>
+                <img
+                  src="${p.imageSlot}"
+                  alt="${p.title}"
+                  class="hidden w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover bg-tray border border-borderLight shrink-0 shadow-xs"
+                  onload="this.classList.remove('hidden')"
+                  onerror="this.onerror=null; this.remove();"
+                />
+              </div>
 
               <!-- Summary -->
               <p class="text-xs sm:text-[13.5px] text-inkBody leading-relaxed mt-3">
@@ -2489,9 +2500,18 @@
               </span>
               <span class="font-mono text-[11px] text-inkMuted shrink-0">${post.readTime}</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-inkPrimary group-hover:text-royal transition-colors leading-snug">
-              ${post.title}
-            </h3>
+            <div class="flex items-start justify-between gap-3.5">
+              <h3 class="font-display text-lg font-bold text-inkPrimary group-hover:text-royal transition-colors leading-snug min-w-0">
+                ${post.title}
+              </h3>
+              <img
+                src="${post.imageSlot}"
+                alt="${post.title}"
+                class="hidden w-16 h-16 rounded-xl object-cover bg-tray border border-borderLight shrink-0 shadow-xs"
+                onload="this.classList.remove('hidden')"
+                onerror="this.onerror=null; this.remove();"
+              />
+            </div>
             <p class="text-xs sm:text-[13.5px] text-inkBody leading-relaxed mt-3">
               ${post.excerpt}
             </p>
