@@ -4,17 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Badzlan Aiman Khan | Technology Assessment, Commercialisation &amp; Portfolio Intelligence</title>
-  <meta name="description" content="Technology Assessment Analyst and Mechatronics Engineer with 4+ years across national R&D due diligence, AI-enabled portfolio intelligence (11-Dim ASM & 6-Axis KTH IRL), and technical operations. 95%+ executive approval rate tied to RM 5.6M+ commercial value." />
+  <meta name="description" content="Technology Assessment Analyst and Mechatronics Engineer with 4+ years across national R&D due diligence, AI-enabled portfolio intelligence (11-Dim ASM & 6-Axis KTH IRL), and technical operations. 95%+ secretariat concurrence across evaluated R&D & grant dossiers tied to RM 5.6M+ commercial value." />
   <meta name="author" content="Badzlan Aiman Khan Bin Beramkhan" />
+
+  <!-- Branded Admiralty & Ochre Inline BK Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183560' stroke='%23B4781E' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='24' fill='%23FFFFFF'%3EBK%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / LinkedIn Sharing Meta Tags -->
   <meta property="og:title" content="Badzlan Aiman Khan | Technology Assessment, Commercialisation &amp; Portfolio Intelligence" />
-  <meta property="og:description" content="95%+ executive approval rate across RM 5.6M+ in commercialised R&D value. Explore 10 deep-tech due diligence, KTH IRL, foresight, and mechatronics case studies." />
+  <meta property="og:description" content="95%+ secretariat concurrence across evaluated R&D &amp; grant dossiers tied to RM 5.6M+ in commercialised value. Explore 10 deep-tech due diligence, KTH IRL, foresight, and mechatronics case studies." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/Profile Picture White.jpg" />
+  <meta property="og:image" content="images/Profile-Picture-White.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Badzlan Aiman Khan | Technology Assessment &amp; Commercialisation" />
   <meta name="twitter:description" content="Executive portfolio featuring national R&D due diligence, AI portfolio intelligence, KTH IRL assessments, and engineering operations." />
+  <meta name="twitter:image" content="images/Profile-Picture-White.jpg" />
 
   <!-- Fonts: Plus Jakarta Sans, Newsreader, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -112,6 +116,23 @@
       box-shadow: 0 18px 36px -14px rgba(19, 42, 78, 0.14);
     }
 
+    /* Scroll-spy active nav indicator */
+    .nav-link.is-active {
+      color: #1F4B8E;
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-link.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -23px;
+      height: 2.5px;
+      background: #1F4B8E;
+      border-radius: 9999px;
+    }
+
     /* Scrollbar Styling */
     ::-webkit-scrollbar {
       width: 9px;
@@ -143,9 +164,54 @@
         transform: translateY(0);
       }
     }
+
+    /* Print-Ready Briefing Memo Stylesheet */
+    @media print {
+      header,
+      #toast,
+      #project-filter-bar,
+      #project-search-input,
+      #project-search-clear,
+      #view-btn-cards,
+      #view-btn-ledger,
+      #nav-back-pill,
+      #mobile-menu,
+      #mobile-menu-btn,
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #0F213C !important;
+        font-size: 11pt;
+      }
+
+      .admiralty-masthead {
+        background: #FFFFFF !important;
+        color: #0F213C !important;
+        border-bottom: 2px solid #132A4E !important;
+      }
+
+      .admiralty-masthead * {
+        color: #0F213C !important;
+      }
+
+      .dossier-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        border: 1px solid #CBD5E1 !important;
+      }
+
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #64748B;
+      }
+    }
   </style>
 </head>
-<body class="bg-alabaster text-inkPrimary font-sans selection:bg-royal/15 selection:text-admiraltyDeep overflow-x-hidden">
+<body id="top" class="bg-alabaster text-inkPrimary font-sans selection:bg-royal/15 selection:text-admiraltyDeep overflow-x-hidden">
 
   <!-- =========================================================
        TOP READING PROGRESS BAR
@@ -177,20 +243,20 @@
         </div>
       </a>
 
-      <!-- Center Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-inkBody">
-        <a href="#overview" onclick="navigateToHomeSection('overview', event)" class="hover:text-royal transition-colors">Overview</a>
-        <a href="#commercialised-deals" onclick="navigateToHomeSection('commercialised-deals', event)" class="hover:text-royal transition-colors">Deals &amp; Platform</a>
-        <a href="#case-studies" onclick="navigateToHomeSection('case-studies', event)" class="hover:text-royal transition-colors inline-flex items-center gap-1.5">
+      <!-- Center Desktop Navigation (Scroll-Spy Enabled) -->
+      <nav aria-label="Primary sections" class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-inkBody">
+        <a href="#overview" data-spy="overview" onclick="navigateToHomeSection('overview', event)" class="nav-link hover:text-royal transition-colors">Overview</a>
+        <a href="#commercialised-deals" data-spy="commercialised-deals" onclick="navigateToHomeSection('commercialised-deals', event)" class="nav-link hover:text-royal transition-colors">Deals &amp; Platform</a>
+        <a href="#case-studies" data-spy="case-studies" onclick="navigateToHomeSection('case-studies', event)" class="nav-link hover:text-royal transition-colors inline-flex items-center gap-1.5">
           <span>Case Studies</span>
           <span class="font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder font-semibold">10</span>
         </a>
-        <a href="#experience" onclick="navigateToHomeSection('experience', event)" class="hover:text-royal transition-colors">Experience</a>
-        <a href="#insights" onclick="navigateToHomeSection('insights', event)" class="hover:text-royal transition-colors inline-flex items-center gap-1.5">
+        <a href="#experience" data-spy="experience" onclick="navigateToHomeSection('experience', event)" class="nav-link hover:text-royal transition-colors">Experience</a>
+        <a href="#insights" data-spy="insights" onclick="navigateToHomeSection('insights', event)" class="nav-link hover:text-royal transition-colors inline-flex items-center gap-1.5">
           <span>Insights</span>
           <span class="font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder font-semibold">3</span>
         </a>
-        <a href="#contact" onclick="navigateToHomeSection('contact', event)" class="hover:text-royal transition-colors">Contact</a>
+        <a href="#contact" data-spy="contact" onclick="navigateToHomeSection('contact', event)" class="nav-link hover:text-royal transition-colors">Contact</a>
       </nav>
 
       <!-- Right Action Controls -->
@@ -222,7 +288,9 @@
 
         <button
           id="mobile-menu-btn"
+          type="button"
           aria-label="Toggle Menu"
+          aria-expanded="false"
           class="lg:hidden p-2 rounded-lg border border-borderLight bg-white text-inkBody hover:text-inkPrimary"
         >
           <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -286,13 +354,13 @@
                   Technology Assessment &amp; Commercialisation &nbsp;|&nbsp; Programme &amp; Portfolio Analysis &nbsp;|&nbsp; Innovation Ecosystem
                 </p>
 
-                <!-- Executive Summary -->
+                <!-- Executive Summary (Harmonized Concurrence Attribution) -->
                 <p class="text-base sm:text-[17px] text-blue-50/90 leading-relaxed mt-5 max-w-3xl">
-                  Technology Assessment Analyst and Mechatronics Engineer with 4+ years of experience across technical operations, national R&amp;D due diligence, and AI-enabled portfolio intelligence platform and framework design. Achieved a <span class="text-white font-semibold underline decoration-[#E5A93C]/70 decoration-2 underline-offset-4">95%+ approval rate</span> with senior leadership and government secretariats on technologies tied to <span class="text-white font-semibold underline decoration-[#E5A93C]/70 decoration-2 underline-offset-4">RM 5.6M+ in commercial value</span>. Seeking a Senior role in Malaysia or ASEAN to lead innovation programmes and technology portfolios from evaluation through to market adoption.
+                  Technology Assessment Analyst and Mechatronics Engineer with 4+ years of experience across technical operations, national R&amp;D due diligence, and AI-enabled portfolio intelligence platform and framework design. Achieved <span class="text-white font-semibold underline decoration-[#E5A93C]/70 decoration-2 underline-offset-4">95%+ secretariat concurrence across evaluated R&amp;D &amp; grant dossiers</span> tied to <span class="text-white font-semibold underline decoration-[#E5A93C]/70 decoration-2 underline-offset-4">RM 5.6M+ in commercial value</span>. Seeking a Senior role in Malaysia or ASEAN to lead innovation programmes and technology portfolios from evaluation through to market adoption.
                 </p>
 
                 <!-- Action Bar -->
-                <div class="flex flex-wrap items-center gap-3 mt-8">
+                <div class="flex flex-wrap items-center gap-3 mt-8 no-print">
                   <a
                     href="#case-studies"
                     onclick="navigateToHomeSection('case-studies', event)"
@@ -424,7 +492,7 @@
               </span>
             </div>
             <p class="text-xs sm:text-[13px] text-inkBody mt-2.5 leading-relaxed">
-              Executive &amp; government secretariat approval rate on investment &amp; grant evaluations.
+              Secretariat concurrence across evaluated R&amp;D &amp; grant dossiers.
             </p>
           </div>
 
@@ -531,7 +599,7 @@
                 <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/15 text-blue-100 shrink-0 mt-0.5">02</span>
                 <div>
                   <p class="text-xs sm:text-[13px] font-semibold text-white">Standardised Grant SOP &amp; Risk Matrix</p>
-                  <p class="text-[11px] text-blue-100/80 mt-0.5">Calibrated due diligence rubric driving 95%+ secretariat recommendation rate.</p>
+                  <p class="text-[11px] text-blue-100/80 mt-0.5">Calibrated due diligence rubric driving 95%+ secretariat concurrence.</p>
                 </div>
               </div>
               <!-- Stage 3 -->
@@ -560,15 +628,16 @@
         </div>
       </div>
 
-      <!-- 4 Key Commercialised Deals Grid -->
+      <!-- 4 Key Commercialised Deals Grid (with Role-Contribution Tags) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         <!-- Deal 1 -->
         <div class="dossier-card rounded-xl border-t-[3px] border-t-royal p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder">MedTech</span>
               <span class="font-mono text-[11px] text-inkMuted">MOH + Export</span>
             </div>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Lead Technical Assessor</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">LEGA R.O.A.R.</h4>
             <p class="text-xs text-inkMuted mt-0.5">Mobile Respiratory Device</p>
           </div>
@@ -581,10 +650,11 @@
         <!-- Deal 2 -->
         <div class="dossier-card rounded-xl border-t-[3px] border-t-royal p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder">AI Construction</span>
               <span class="font-mono text-[11px] text-inkMuted">4 Sites + Global</span>
             </div>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Due Diligence &amp; Memo Lead</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">MYCRS Central-Satellite Lab Model</h4>
             <p class="text-xs text-inkMuted mt-0.5">AI-Integrated Mobile Cement Testing Lab</p>
           </div>
@@ -597,10 +667,11 @@
         <!-- Deal 3 -->
         <div class="dossier-card rounded-xl border-t-[3px] border-t-royal p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder">Deep Tech Mfg</span>
               <span class="font-mono text-[11px] text-inkMuted">GLC Pilots</span>
             </div>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Commercialisation &amp; GLC Liaison</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">PRINFINITY&reg;</h4>
             <p class="text-xs text-inkMuted mt-0.5">Metal 3D/4D Printing System</p>
           </div>
@@ -613,10 +684,11 @@
         <!-- Deal 4 -->
         <div class="dossier-card rounded-xl border-t-[3px] border-t-ochre p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder">CleanTech &middot; Halal</span>
               <span class="font-mono text-[11px] text-inkMuted">Public Sector</span>
             </div>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: KTH IRL &amp; Adoption Lead</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">Hijrah Water Public Institution Adoption</h4>
             <p class="text-xs text-inkMuted mt-0.5">Calcium-Ion Water Filtration</p>
           </div>
@@ -661,6 +733,7 @@
                 id="project-search-input"
                 type="text"
                 placeholder="Search IRL, LiDAR, PLC, SIRI..."
+                aria-label="Search case studies"
                 class="w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-borderLight text-xs text-inkPrimary placeholder-inkMuted shadow-sm focus:outline-none focus:border-royal transition-colors"
               />
               <button
@@ -695,29 +768,34 @@
           </div>
         </div>
 
-        <!-- 5 Category Filter Tabs -->
-        <div id="project-filter-bar" class="flex flex-wrap items-center gap-2 mb-8" role="tablist">
-          <button data-cat="all" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-royal text-white border border-royal shadow-sm transition-all">
-            All (10)
-          </button>
-          <button data-cat="MySTI & IRL Due Diligence" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
-            MySTI &amp; IRL Due Diligence (3)
-          </button>
-          <button data-cat="Foresight & Industry 4.0" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
-            Foresight &amp; Industry 4.0 (3)
-          </button>
-          <button data-cat="Mechatronics & Systems" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
-            Mechatronics &amp; Systems (2)
-          </button>
-          <button data-cat="Industrial Operations" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
-            Industrial Operations (2)
-          </button>
+        <!-- 5 Category Filter Tabs + Live Result Counter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+          <div id="project-filter-bar" class="flex flex-wrap items-center gap-2" role="tablist">
+            <button data-cat="all" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-royal text-white border border-royal shadow-sm transition-all">
+              All (10)
+            </button>
+            <button data-cat="MySTI & IRL Due Diligence" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
+              MySTI &amp; IRL Due Diligence (3)
+            </button>
+            <button data-cat="Foresight & Industry 4.0" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
+              Foresight &amp; Industry 4.0 (3)
+            </button>
+            <button data-cat="Mechatronics & Systems" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
+              Mechatronics &amp; Systems (2)
+            </button>
+            <button data-cat="Industrial Operations" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-borderLight text-inkBody hover:text-royal hover:border-borderHover transition-all">
+              Industrial Operations (2)
+            </button>
+          </div>
+          <p id="project-results-counter" class="font-mono text-xs text-inkMuted tabular-nums shrink-0" aria-live="polite">
+            Showing 10 of 10 dossiers
+          </p>
         </div>
 
         <!-- Mode A: 2-Column Dossier Cards Grid -->
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
 
-        <!-- Mode B: Institutional Executive Ledger Table -->
+        <!-- Mode B: Institutional Executive Ledger Table (Keyboard Accessible) -->
         <div id="projects-ledger" class="hidden dossier-card rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -884,7 +962,7 @@
                 <!-- Quick Impact Highlight Strip -->
                 <div class="flex flex-wrap gap-2 mt-4 pb-4 border-b border-[#EBF0F7]">
                   <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-pillBlue text-pillBlueText border border-pillBlueBorder">NTIS &middot; SRF &middot; DP &middot; MySTI</span>
-                  <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-pillBlue text-pillBlueText border border-pillBlueBorder">95%+ Approval (2X ROI)</span>
+                  <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-pillBlue text-pillBlueText border border-pillBlueBorder">95%+ Concurrence (2X ROI)</span>
                   <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-tray text-inkPrimary border border-borderLight">11-Dim ASM IRL Platform</span>
                   <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-tray text-inkPrimary border border-borderLight">Public Procurement</span>
                 </div>
@@ -896,7 +974,7 @@
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="text-royal mt-1 text-xs">&#9656;</span>
-                    <span>Author investment and evaluation analysis for senior executives and government secretariats, achieving a <strong class="text-inkPrimary font-semibold">95%+ recommendation rate</strong> on technologies averaging <strong class="text-inkPrimary font-semibold">2X ROI</strong> (tied to RM 5.6M+ in commercial value).</span>
+                    <span>Author investment and evaluation analysis for senior executives and government secretariats, achieving <strong class="text-inkPrimary font-semibold">95%+ secretariat concurrence across evaluated R&amp;D &amp; grant dossiers</strong> averaging <strong class="text-inkPrimary font-semibold">2X ROI</strong> (tied to RM 5.6M+ in commercial value).</span>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="text-royal mt-1 text-xs">&#9656;</span>
@@ -1082,7 +1160,7 @@
             </p>
           </div>
 
-          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 min-w-[270px]">
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 min-w-[270px] no-print">
             <!-- Direct Email + Copy -->
             <div class="flex items-stretch rounded-xl overflow-hidden bg-white text-admiraltyDeep shadow-md">
               <a
@@ -1103,6 +1181,18 @@
                 Copy
               </button>
             </div>
+
+            <!-- Book Intro Call Action Link -->
+            <a
+              href="mailto:badzlan.khan97@gmail.com?subject=Intro%20Call%20%E2%80%94%20Senior%20Technology%20Assessment%20%2F%20Portfolio%20Mandate&body=Hi%20Badzlan%2C%0A%0AI%20reviewed%20your%20institutional%20portfolio%20dossier%20and%20would%20like%20to%20schedule%20a%20brief%20introductory%20call.%0A"
+              data-calendar-url="https://cal.com/"
+              class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#d89b2f] text-admiraltyDeep font-display font-bold text-sm shadow-sm transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Book Intro Call</span>
+            </a>
 
             <!-- Download CV -->
             <a
@@ -1134,7 +1224,7 @@
 
       <div class="mt-8 pt-6 border-t border-borderLight flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted">
         <p>&copy; <span id="footer-year"></span> Badzlan Aiman Khan Bin Beramkhan, All rights reserved.</p>
-        <p class="font-mono tabular-nums">Kuala Lumpur, Malaysia &middot; +60 17-601 3150</p>
+        <p class="font-mono">Kuala Lumpur, Malaysia &middot; Direct phone included in CV reference metadata</p>
       </div>
     </footer>
   </main>
@@ -1158,6 +1248,8 @@
   ========================================================== -->
   <div
     id="toast"
+    role="status"
+    aria-live="polite"
     class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-admiraltyDeep border border-[#2C5697] text-white text-xs font-medium shadow-2xl"
   >
     <span class="w-2 h-2 rounded-full bg-[#E5A93C]"></span>
@@ -1169,18 +1261,46 @@
   ========================================================== -->
   <script>
     document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const DEFAULT_TITLE = document.title;
+
+    function setPageTitle(subtitle) {
+      document.title = subtitle ? `${subtitle} — Badzlan Aiman Khan` : DEFAULT_TITLE;
+    }
 
     // ---------------------------------------------------------
-    // SCROLL READING PROGRESS BAR
+    // SCROLL READING PROGRESS BAR & SCROLL-SPY
     // ---------------------------------------------------------
     const progressBar = document.getElementById('scroll-progress-bar');
+    const spySections = ['overview', 'commercialised-deals', 'case-studies', 'experience', 'insights', 'contact'];
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-spy]'));
+
     function updateScrollProgress() {
       const docEl = document.documentElement;
       const scrollTop = docEl.scrollTop || document.body.scrollTop;
       const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
       const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
       progressBar.style.width = pct + '%';
+      updateScrollSpy();
     }
+
+    function updateScrollSpy() {
+      if (document.getElementById('view-home').classList.contains('hidden')) {
+        navLinks.forEach(link => link.classList.remove('is-active'));
+        return;
+      }
+      const marker = window.scrollY + 135;
+      let currentId = 'overview';
+      for (const id of spySections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= marker) {
+          currentId = id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('is-active', link.getAttribute('data-spy') === currentId);
+      });
+    }
+
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
     // ---------------------------------------------------------
@@ -1609,7 +1729,7 @@
     ];
 
     // ---------------------------------------------------------
-    // BESPOKE VISUAL ANALYTICAL MODULES (FORMAL WARM-BLUE THEME)
+    // BESPOKE VISUAL ANALYTICAL MODULES + UPGRADE #5 SVG RADAR
     // ---------------------------------------------------------
     function renderKthGaugeRows(axes) {
       return axes.map(item => {
@@ -1618,7 +1738,7 @@
           ? 'bg-[#B4781E]'
           : (item.score >= 9 ? 'bg-[#1F4B8E]' : 'bg-[#3266B5]');
         const badgeHtml = item.bottleneck
-          ? '<span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder">Priority IP Bottleneck</span>'
+          ? '<span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder">IPRL Bottleneck</span>'
           : '';
         return `
           <div class="space-y-1.5 tabular-nums">
@@ -1638,9 +1758,59 @@
       }).join('');
     }
 
+    function renderKthRadarSvg(axes) {
+      const cx = 135, cy = 124, rMax = 80;
+      const pointAt = (i, val) => {
+        const angle = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+        const r = (val / 9) * rMax;
+        return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+      };
+
+      const rings = [3, 6, 9].map(level =>
+        `<polygon points="${axes.map((_, i) => pointAt(i, level)).join(' ')}" fill="none" stroke="#D3E0F2" stroke-width="1"/>`
+      ).join('');
+
+      const spokes = axes.map((a, i) => {
+        const [x, y] = pointAt(i, 9).split(',');
+        const [lx, ly] = pointAt(i, 11.3).split(',');
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E2EAF5" stroke-width="1"/>
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"
+            class="font-mono" font-size="10" font-weight="700"
+            fill="${a.bottleneck ? '#8F5B0D' : '#132A4E'}">${a.code} ${a.score}</text>
+        `;
+      }).join('');
+
+      const dataPoly = axes.map((a, i) => pointAt(i, a.score)).join(' ');
+
+      return `
+        <div class="rounded-xl bg-tray border border-borderLight p-4 flex flex-col items-center justify-center h-full">
+          <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-inkMuted mb-1">6-Axis Radar Profile</span>
+          <svg viewBox="0 0 270 248" class="w-full max-w-[265px] mx-auto select-none" aria-label="6-Axis KTH IRL Radar Chart">
+            ${rings}
+            ${spokes}
+            <polygon points="${dataPoly}" fill="rgba(31, 75, 142, 0.18)" stroke="#1F4B8E" stroke-width="2.2"/>
+            ${axes.map((a, i) => {
+              const [px, py] = pointAt(i, a.score).split(',');
+              return `<circle cx="${px}" cy="${py}" r="4" fill="${a.bottleneck ? '#B4781E' : '#1F4B8E'}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+            }).join('')}
+          </svg>
+          <span class="font-mono text-[10px] text-ochreDark font-semibold mt-1">Ochre node = IPRL priority bottleneck</span>
+        </div>
+      `;
+    }
+
     function renderBespokeVisual(type) {
       switch (type) {
-        case 'hijrah-irl':
+        case 'hijrah-irl': {
+          const axes = [
+            { code: 'TRL', name: 'Technology Readiness (UniSZA Fish-Scale HAp Validated)', score: 9 },
+            { code: 'CRL', name: 'Customer Readiness (Active Multi-Ministry & Retail Demand)', score: 9 },
+            { code: 'BRL', name: 'Business Readiness (Proven Revenue & Unit Economics)', score: 9 },
+            { code: 'TMRL', name: 'Team Readiness (Established Mfg & Leadership Ops)', score: 9 },
+            { code: 'FRL', name: 'Funding Readiness (Sustainable Cashflow & Capital Access)', score: 9 },
+            { code: 'IPRL', name: 'IP Readiness (Fish-Scale Extraction Patent Filing Priority)', score: 4, bottleneck: true }
+          ];
           return `
             <div class="dossier-card rounded-2xl p-6 sm:p-7 space-y-6 border-t-[3px] border-t-royal">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderLight pb-4">
@@ -1652,15 +1822,9 @@
                   Aggregate IRL: 8.2 / 9.0
                 </span>
               </div>
-              <div class="space-y-3.5">
-                ${renderKthGaugeRows([
-                  { code: 'TRL', name: 'Technology Readiness (UniSZA Fish-Scale HAp Validated)', score: 9 },
-                  { code: 'CRL', name: 'Customer Readiness (Active Multi-Ministry & Retail Demand)', score: 9 },
-                  { code: 'BRL', name: 'Business Readiness (Proven Revenue & Unit Economics)', score: 9 },
-                  { code: 'TMRL', name: 'Team Readiness (Established Mfg & Leadership Ops)', score: 9 },
-                  { code: 'FRL', name: 'Funding Readiness (Sustainable Cashflow & Capital Access)', score: 9 },
-                  { code: 'IPRL', name: 'IP Readiness (Fish-Scale Extraction Patent Filing Priority)', score: 4, bottleneck: true }
-                ])}
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-3.5">${renderKthGaugeRows(axes)}</div>
+                <div class="lg:col-span-5">${renderKthRadarSvg(axes)}</div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
                 <div class="rounded-xl bg-ochreFill/70 border border-ochreBorder p-3.5">
@@ -1686,8 +1850,17 @@
               </div>
             </div>
           `;
+        }
 
-        case 'myspatial-irl':
+        case 'myspatial-irl': {
+          const axes = [
+            { code: 'TRL', name: 'Technology Readiness (Drone LiDAR & RGB 3D Field Proven)', score: 9 },
+            { code: 'CRL', name: 'Customer Readiness (Commercial Plantation Adoption)', score: 9 },
+            { code: 'BRL', name: 'Business Readiness (Viable Service Unit Economics)', score: 9 },
+            { code: 'FRL', name: 'Funding Readiness (Strong Commercial Runway)', score: 8 },
+            { code: 'TMRL', name: 'Team Readiness (Scaling Specialist Geospatial Talent)', score: 7 },
+            { code: 'IPRL', name: 'IP Readiness (Formal MyIPO Filing Required)', score: 3, bottleneck: true }
+          ];
           return `
             <div class="dossier-card rounded-2xl p-6 sm:p-7 space-y-6 border-t-[3px] border-t-royal">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderLight pb-4">
@@ -1699,15 +1872,9 @@
                   Aggregate IRL: 7.5 / 9.0
                 </span>
               </div>
-              <div class="space-y-3.5">
-                ${renderKthGaugeRows([
-                  { code: 'TRL', name: 'Technology Readiness (Drone LiDAR & RGB 3D Field Proven)', score: 9 },
-                  { code: 'CRL', name: 'Customer Readiness (Commercial Plantation Adoption)', score: 9 },
-                  { code: 'BRL', name: 'Business Readiness (Viable Service Unit Economics)', score: 9 },
-                  { code: 'FRL', name: 'Funding Readiness (Strong Commercial Runway)', score: 8 },
-                  { code: 'TMRL', name: 'Team Readiness (Scaling Specialist Geospatial Talent)', score: 7 },
-                  { code: 'IPRL', name: 'IP Readiness (Formal MyIPO Filing Required)', score: 3, bottleneck: true }
-                ])}
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-3.5">${renderKthGaugeRows(axes)}</div>
+                <div class="lg:col-span-5">${renderKthRadarSvg(axes)}</div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
                 <div class="rounded-xl bg-ochreFill/70 border border-ochreBorder p-4">
@@ -1728,6 +1895,7 @@
               </div>
             </div>
           `;
+        }
 
         case 'elliance-matrix':
           return `
@@ -2102,6 +2270,7 @@
       const ledger = document.getElementById('projects-ledger');
       const ledgerBody = document.getElementById('projects-ledger-body');
       const empty = document.getElementById('projects-empty-state');
+      const counter = document.getElementById('project-results-counter');
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = PROJECTS.filter(p => {
@@ -2114,6 +2283,8 @@
         ].join(' ').toLowerCase();
         return haystack.includes(q);
       });
+
+      counter.textContent = `Showing ${filtered.length} of ${PROJECTS.length} dossiers`;
 
       if (filtered.length === 0) {
         grid.classList.add('hidden');
@@ -2182,8 +2353,11 @@
         ledger.classList.remove('hidden');
         ledgerBody.innerHTML = filtered.map(p => `
           <tr
+            tabindex="0"
+            role="link"
             onclick="window.location.hash='#project/${p.slug}'"
-            class="hover:bg-pillBlue/45 cursor-pointer transition-colors group"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.hash='#project/${p.slug}';}"
+            class="hover:bg-pillBlue/45 focus:bg-pillBlue/60 focus:outline-none cursor-pointer transition-colors group"
           >
             <td class="py-4 pl-5 pr-3 font-mono text-xs font-bold text-inkMuted tabular-nums">#${p.num}</td>
             <td class="py-4 px-4">
@@ -2297,6 +2471,8 @@
         return;
       }
       const p = PROJECTS[idx];
+      setPageTitle(`Case #${p.num} · ${p.title}`);
+
       const prevProj = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
       const nextProj = PROJECTS[(idx + 1) % PROJECTS.length];
       const relatedProjects = PROJECTS.filter(item => item.category === p.category && item.slug !== p.slug);
@@ -2396,7 +2572,7 @@
               </div>
 
               <!-- Bottom Prev / Next Dossier Cards -->
-              <div class="pt-6 border-t border-borderLight grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="pt-6 border-t border-borderLight grid grid-cols-1 sm:grid-cols-2 gap-4 no-print">
                 <a href="#project/${prevProj.slug}" class="dossier-card dossier-card-interactive rounded-xl p-5 flex flex-col justify-between">
                   <span class="font-mono text-[11px] font-semibold text-inkMuted">&larr; Previous Dossier (#${prevProj.num})</span>
                   <span class="font-display font-bold text-sm text-inkPrimary mt-1.5 line-clamp-1">${prevProj.title}</span>
@@ -2437,7 +2613,7 @@
 
               <!-- Related Case Studies -->
               ${relatedProjects.length > 0 ? `
-                <div class="dossier-card rounded-2xl p-6">
+                <div class="dossier-card rounded-2xl p-6 no-print">
                   <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-royal mb-3.5">
                     Related in ${p.category}
                   </h3>
@@ -2453,7 +2629,7 @@
               ` : ''}
 
               <!-- Compact Inquiry & CV Box -->
-              <div class="rounded-2xl bg-admiraltyDeep text-white p-6 shadow-md space-y-3">
+              <div class="rounded-2xl bg-admiraltyDeep text-white p-6 shadow-md space-y-3 no-print">
                 <span class="font-mono text-[10px] uppercase tracking-widest text-[#F5D08A] font-semibold block">
                   Executive Dossier &amp; CV
                 </span>
@@ -2461,6 +2637,9 @@
                   Discuss this technical evaluation methodology or request full portfolio credentials.
                 </p>
                 <div class="pt-1 flex flex-col gap-2">
+                  <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-xs transition-colors">
+                    <span>Print Briefing Memo</span>
+                  </button>
                   <a href="Badzlan_Khan_CV.pdf" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-admiraltyDeep font-bold text-xs hover:bg-alabaster transition-colors">
                     <span>Download CV (PDF)</span>
                   </a>
@@ -2486,6 +2665,8 @@
         return;
       }
       const post = INSIGHTS[idx];
+      setPageTitle(`Briefing #${post.num} · ${post.title}`);
+
       const prevPost = INSIGHTS[(idx - 1 + INSIGHTS.length) % INSIGHTS.length];
       const nextPost = INSIGHTS[(idx + 1) % INSIGHTS.length];
 
@@ -2493,7 +2674,7 @@
       container.innerHTML = `
         <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12">
           <!-- Top Reader Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-borderLight">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-borderLight no-print">
             <button
               type="button"
               onclick="navigateToHomeSection('insights')"
@@ -2554,7 +2735,7 @@
           </article>
 
           <!-- Prev / Next Insight Navigation -->
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 no-print">
             <a href="#insight/${prevPost.slug}" class="dossier-card dossier-card-interactive rounded-xl p-5 flex flex-col justify-between">
               <span class="font-mono text-[10px] font-semibold text-inkMuted">&larr; Previous Briefing</span>
               <span class="font-display font-bold text-xs sm:text-sm text-inkPrimary mt-1 line-clamp-1">${prevPost.title}</span>
@@ -2616,6 +2797,7 @@
       }
 
       // Main Portfolio View
+      setPageTitle(null);
       const wasInSubView = viewHome.classList.contains('hidden');
       viewProject.classList.add('hidden');
       viewInsight.classList.add('hidden');
@@ -2660,6 +2842,7 @@
         history.replaceState(null, '', '#' + sectionId);
         const el = document.getElementById(sectionId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
+        updateScrollSpy();
       }
     }
 
@@ -2677,6 +2860,7 @@
       mobileMenu.classList.add('hidden');
       iconOpen.classList.remove('hidden');
       iconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
     }
 
     mobileMenuBtn.addEventListener('click', () => {
@@ -2684,20 +2868,35 @@
       mobileMenu.classList.toggle('hidden', !isHidden);
       iconOpen.classList.toggle('hidden', isHidden);
       iconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
     });
 
-    function copyTextToClipboard(text, message) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'absolute';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
+    async function copyTextToClipboard(text, message) {
       try {
-        document.execCommand('copy');
-      } catch (e) {}
-      document.body.removeChild(ta);
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
 
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = message;
