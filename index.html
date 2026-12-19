@@ -1336,6 +1336,7 @@
       {
         num: '01',
         slug: 'hijrah-water-irl',
+        reportUrl: 'reports/hijrah-water-irl.pdf',
         category: 'MySTI & IRL Due Diligence',
         headlineMetric: 'Aggregate KTH IRL 8.2 | RM 150M Target SOM',
         title: 'Hijrah Water Sdn Bhd — Calcium Ion Hydroxyapatite Filter',
@@ -1356,6 +1357,7 @@
       {
         num: '02',
         slug: 'myspatial-geo-replanting',
+        reportUrl: 'reports/myspatial-geo-replanting.pdf',
         category: 'MySTI & IRL Due Diligence',
         headlineMetric: 'Aggregate KTH IRL 7.5 | MYR 220M–530M Target SOM',
         title: 'MySpatial Sdn Bhd — Geo-Replanting Drone LiDAR Service',
@@ -1376,6 +1378,7 @@
       {
         num: '03',
         slug: 'elliance-edge-ai',
+        reportUrl: 'reports/elliance-edge-ai.pdf',
         category: 'MySTI & IRL Due Diligence',
         headlineMetric: 'MYR 500M Target SOM | 1–3W Offline Edge Inference',
         title: 'Elliance Sdn Bhd — Low-Power Edge AI System & Platform',
@@ -1396,6 +1399,7 @@
       {
         num: '04',
         slug: 'life-sciences-food-security',
+        reportUrl: 'reports/life-sciences-food-security.pdf',
         category: 'Foresight & Industry 4.0',
         headlineMetric: 'USD 200B+ Pharma Patent Cliff | Dual-Sector National Roadmap',
         title: 'MRANTI Strategic Foresight — Emerging Tech for Life Sciences & Food Security',
@@ -1416,6 +1420,7 @@
       {
         num: '05',
         slug: 'nz-sme-industry-4',
+        reportUrl: 'reports/nz-sme-industry-4.pdf',
         category: 'Foresight & Industry 4.0',
         headlineMetric: '152,394 NZ SMEs | SIRI vs. Cambridge Shoestring Rubric',
         title: 'NZ Manufacturing Ecosystem — Industry 4.0 Readiness Assessment Tools',
@@ -1436,6 +1441,7 @@
       {
         num: '06',
         slug: 'steel-digital-twin-traceability',
+        reportUrl: 'reports/steel-digital-twin-traceability.pdf',
         category: 'Foresight & Industry 4.0',
         headlineMetric: 'Laser Marking #1 (19 Pts) | 5 Technologies Benchmarked',
         title: 'Steel Construction Digital Twin — Shop-Floor Traceability Study',
@@ -1456,6 +1462,7 @@
       {
         num: '07',
         slug: 'sequal-sawmill-tracking',
+        reportUrl: 'reports/sequal-sawmill-tracking.pdf',
         category: 'Mechatronics & Systems',
         headlineMetric: 'NZD 200K/yr Loss Addressed | 2 Full Costed Architectures',
         title: 'Sequal Sawmill — Wireless Log Yard Tracking Architecture',
@@ -1476,6 +1483,7 @@
       {
         num: '08',
         slug: 'tennis-ball-packaging-machine',
+        reportUrl: 'reports/tennis-ball-packaging-machine.pdf',
         category: 'Mechatronics & Systems',
         headlineMetric: '~70% Cost Reduction (RM 14,831) | 300+ Cans/Hr Throughput',
         title: 'Final Year Engineering Prototype — Semi-Auto Tennis Ball Packaging Machine',
@@ -1496,6 +1504,7 @@
       {
         num: '09',
         slug: 'toyota-assb-kaizen',
+        reportUrl: 'reports/toyota-assb-kaizen.pdf',
         category: 'Industrial Operations',
         headlineMetric: '+30% AGV System Performance | Adopted by GM of Maintenance',
         title: 'Toyota Assembly Services (ASSB) — Paint Body Shop Automation & Kaizen',
@@ -1516,6 +1525,7 @@
       {
         num: '10',
         slug: 'solar-alert-oil-gas',
+        reportUrl: 'reports/solar-alert-oil-gas.pdf',
         category: 'Industrial Operations',
         headlineMetric: 'Oil & Gas Subsea Wellheads | Formal Company Commendation',
         title: 'Solar Alert Sdn Bhd — Subsea Wellhead CNC & Factory Acceptance Testing',
@@ -2378,7 +2388,10 @@
               </div>
             </td>
             <td class="py-4 pl-3 pr-5 text-right font-mono text-xs font-bold text-royal whitespace-nowrap">
-              Open &rarr;
+              <div class="inline-flex items-center gap-3">
+                ${p.reportUrl ? `<a href="${p.reportUrl}" download onclick="event.stopPropagation()" class="px-2 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder hover:bg-[#f9ebd0] text-[10px]">PDF</a>` : ''}
+                <span>Open &rarr;</span>
+              </div>
             </td>
           </tr>
         `).join('');
@@ -2625,6 +2638,33 @@
                       </a>
                     `).join('')}
                   </div>
+                </div>
+              ` : ''}
+
+              <!-- Downloadable Project Report Box (User-Provided File) -->
+              ${p.reportUrl ? `
+                <div class="dossier-card rounded-2xl p-6 border-t-[3px] border-t-ochre space-y-3 no-print">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-ochreDark">
+                      Project Report
+                    </h3>
+                    <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder">
+                      CASE #${p.num}
+                    </span>
+                  </div>
+                  <p class="text-xs text-inkBody leading-relaxed">
+                    Download the full briefing &amp; due diligence report for Case #${p.num}.
+                  </p>
+                  <a
+                    href="${p.reportUrl}"
+                    download
+                    class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-royal hover:bg-royalHover text-white font-semibold text-xs shadow-sm transition-colors"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 20h16"/>
+                    </svg>
+                    <span>Download Report (PDF)</span>
+                  </a>
                 </div>
               ` : ''}
 
