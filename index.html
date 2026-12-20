@@ -646,7 +646,7 @@
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder">MedTech</span>
               <span class="font-mono text-[11px] text-inkMuted">MOH + Export</span>
             </div>
-            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Technical Assessor &amp; Commercial Consultant</span>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Technology Assessor &amp; Commercialisation Consultant</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">LEGA R.O.A.R.</h4>
             <p class="text-xs text-inkMuted mt-0.5">Mobile Respiratory Device</p>
           </div>
@@ -663,7 +663,7 @@
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder">AI Construction</span>
               <span class="font-mono text-[11px] text-inkMuted">4 Sites + Global</span>
             </div>
-            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Technical Assessor &amp; Commercial Consultant</span>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Technology Assessor &amp; Commercialisation Consultant</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">MYCRS Central-Satellite Lab Model</h4>
             <p class="text-xs text-inkMuted mt-0.5">AI-Integrated Mobile Cement Testing Lab</p>
           </div>
@@ -680,7 +680,7 @@
               <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded bg-pillBlue text-pillBlueText border border-pillBlueBorder">Deep Tech Mfg</span>
               <span class="font-mono text-[11px] text-inkMuted">GLC Pilots</span>
             </div>
-            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Technical Assessor &amp; Commercial Consultant</span>
+            <span class="inline-block font-mono text-[10px] font-semibold text-ochreDark mb-1">Role: Technology Assessor &amp; Commercialisation Consultant</span>
             <h4 class="font-display font-bold text-base text-inkPrimary">PRINFINITY&reg;</h4>
             <p class="text-xs text-inkMuted mt-0.5">Metal 3D/4D Printing System</p>
           </div>
@@ -1186,6 +1186,9 @@
                   </div>
                   <span class="font-mono text-xs text-inkMuted shrink-0">Mar 2019 &ndash; Feb 2023</span>
                 </div>
+                <p class="text-sm font-semibold text-royal mt-0.5">
+                  The University of Auckland, New Zealand &middot; <span class="text-inkBody font-medium">Second Class Honours</span>
+                </p>
                 <p class="text-xs sm:text-[13px] text-inkBody mt-3 leading-relaxed">
                   <strong class="text-inkPrimary font-semibold">Industry Projects &amp; Leadership:</strong> Delivered Industry 4.0 readiness assessments (SIRI/Shoestring) for NZ manufacturing SMEs, a Digital Twin traceability proposal for steel construction, and wireless BLE/GPS tracking architectures for Sequal Sawmill. Served as <strong class="text-inkPrimary font-semibold">Head of Delegation &amp; Event Manager</strong> (Auckland Malaysian Liaison Bureau) and <strong class="text-inkPrimary font-semibold">Co-Director</strong> (Malaysia Week, UMSA).
                 </p>
@@ -1213,6 +1216,9 @@
                   </div>
                   <span class="font-mono text-xs text-inkMuted shrink-0">Jul 2015 &ndash; Jul 2018</span>
                 </div>
+                <p class="text-sm font-semibold text-royal mt-0.5">
+                  German-Malaysian Institute (GMI), Selangor &middot; <span class="text-ochreDark font-semibold">Distinction (Dean's List)</span>
+                </p>
                 <p class="text-xs sm:text-[13px] text-inkBody mt-3 leading-relaxed">
                   <strong class="text-inkPrimary font-semibold">Project Leadership:</strong> Final Year Project Lead (Siemens S7-1200 Semi-Automatic Tennis Ball Packaging Machine) &amp; Bowling for the Homeless Charity Lead.
                 </p>
@@ -1300,7 +1306,6 @@
             <!-- Book Intro Call Action Link -->
             <a
               href="mailto:badzlan.khan97@gmail.com?subject=Intro%20Call%20%E2%80%94%20Senior%20Technology%20Assessment%20%2F%20Portfolio%20Mandate&body=Hi%20Badzlan%2C%0A%0AI%20reviewed%20your%20institutional%20portfolio%20dossier%20and%20would%20like%20to%20schedule%20a%20brief%20introductory%20call.%0A"
-              data-calendar-url="https://cal.com/"
               class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#d89b2f] text-admiraltyDeep font-display font-bold text-sm shadow-sm transition-all"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1422,10 +1427,9 @@
     // 6-PATH AUTOMATIC HEADSHOT FALLBACK CHAIN
     // ---------------------------------------------------------
     const HEADSHOT_FALLBACK_PATHS = [
-      'images/Profile Picture White.jpeg',
-      'images/Profile Picture White.jpeg',
+      'images/Profile-Picture-White.jpg',
       'Profile Picture White.jpeg',
-      'Profile Picture White.jpeg',
+      'Profile-Picture-White.jpg',
       'images/headshot.jpg'
     ];
     let headshotAttemptIndex = 0;
@@ -2592,7 +2596,7 @@
             </td>
             <td class="py-4 pl-3 pr-5 text-right font-mono text-xs font-bold text-royal whitespace-nowrap">
               <div class="inline-flex items-center gap-3">
-                ${p.reportUrl ? `<a href="${p.reportUrl}" download onclick="event.stopPropagation()" class="px-2 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder hover:bg-[#f9ebd0] text-[10px]">PDF</a>` : ''}
+                ${p.reportUrl ? `<a href="${p.reportUrl}" download onclick="event.stopPropagation()" aria-label="Download Case #${p.num} PDF report" class="px-2 py-0.5 rounded bg-ochreFill text-ochreDark border border-ochreBorder hover:bg-[#f9ebd0] text-[10px]">PDF</a>` : ''}
                 <span>Open &rarr;</span>
               </div>
             </td>
@@ -2866,6 +2870,9 @@
                   </div>
                   <p class="text-xs text-inkBody leading-relaxed">
                     Download the full briefing &amp; due diligence report for Case #${p.num}.
+                  </p>
+                  <p class="font-mono text-[10px] text-inkMuted">
+                    Scope: Sanitized executive summary &middot; Verify PDF at repo root
                   </p>
                   <a
                     href="${p.reportUrl}"
